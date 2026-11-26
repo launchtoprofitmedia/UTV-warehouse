@@ -96,6 +96,21 @@
     "custom_hero_banner_rzyta8": {
       "type": "custom-hero-banner",
       "blocks": {
+        "slide_LG7UBg": {
+          "type": "slide",
+          "settings": {
+            "banner_image": "shopify://shop_images/black-friday-cyber-monday-motocross-atv-door-busters-banner.png",
+            "show_rating": true,
+            "rating_score": "4.9/5.0",
+            "badges_text": "10,000+ Products Sold • Rider-Approved • 10 Years Strong",
+            "headline": "",
+            "headline_max_width": 500,
+            "subtext": "Our biggest deals of the year!",
+            "subtext_max_width": 600,
+            "cta_label": "Shop Door Busters",
+            "cta_url": "shopify://collections/cyber-week-doorbusters"
+          }
+        },
         "slide_649yBE": {
           "type": "slide",
           "settings": {
@@ -173,6 +188,7 @@
         }
       },
       "block_order": [
+        "slide_LG7UBg",
         "slide_649yBE",
         "slide_gUi9mR",
         "slide_Dbc8YP",
