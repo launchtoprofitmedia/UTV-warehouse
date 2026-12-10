@@ -59,7 +59,7 @@
           "settings": {
             "metafield_key": "",
             "title": "Full Specifications",
-            "content": "<p>Safety Certifications DOT (FMVSS 218) + ECE – Dual Certified</p>"
+            "content": "<p></p>"
           }
         },
         "custom_product_faq_AFKTwF": {
@@ -142,11 +142,7 @@
           }
         }
       },
-      "block_order": [
-        "product_rP3cff",
-        "product_cFntnT",
-        "product_GDpaaL"
-      ],
+      "block_order": ["product_rP3cff", "product_cFntnT", "product_GDpaaL"],
       "settings": {
         "heading": "Complete Your Kit",
         "hero_image": "shopify://shop_images/Mask_group.png",
@@ -446,11 +442,7 @@
           }
         }
       },
-      "block_order": [
-        "category_MRYTCg",
-        "category_YkQk78",
-        "category_qGtKfh"
-      ],
+      "block_order": ["category_MRYTCg", "category_YkQk78", "category_qGtKfh"],
       "name": "Custom Ride Categories",
       "settings": {
         "use_collection_ride_categories_metaobjects": true,
@@ -664,9 +656,7 @@
           }
         }
       },
-      "block_order": [
-        "judge_me_reviews_review_widget_AzWCe8"
-      ],
+      "block_order": ["judge_me_reviews_review_widget_AzWCe8"],
       "settings": {
         "include_margins": true
       }

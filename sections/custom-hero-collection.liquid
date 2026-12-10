@@ -71,6 +71,10 @@
   {%- assign hero_body_plain = hero_body | strip_html | strip -%}
   {%- assign hero_image = section.settings.image -%}
   {%- assign hero_mobile_image = section.settings.mobile_image -%}
+  {%- if section.settings.use_collection_image and hero_collection != blank and hero_collection.image != blank -%}
+    {%- assign hero_image = hero_collection.image -%}
+    {%- assign hero_mobile_image = hero_collection.image -%}
+  {%- endif -%}
   {%- assign hero_image_url = '' -%}
   {%- assign hero_mobile_image_url = '' -%}
   {%- if hero_image != blank -%}
@@ -127,7 +131,7 @@
             {%- endif -%}
 
             {%- assign breadcrumb_label_escaped = true -%}
-            {%- if use_search_content -%}
+              {%- if use_search_content -%}
               {%- if filtered_terms != blank -%}
                 {%- assign breadcrumb_label = 'search.general.title_with_terms' | t: terms: filtered_terms -%}
               {%- else -%}
@@ -179,9 +183,19 @@
                     <a
                       class="breadcrumb__link link"
                       href="{{ breadcrumb_current_link }}"
-                      aria-current="page">{% if breadcrumb_label_escaped %}{{ breadcrumb_label | escape }}{% else %}{{ breadcrumb_label }}{% endif %}</a>
+                      aria-current="page">
+                      {% if breadcrumb_label_escaped %}
+                        {{ breadcrumb_label | escape }}
+                      {% else %}
+                        {{ breadcrumb_label }}{% endif %}
+                    </a>
                   {%- else -%}
-                    <span class="breadcrumb__link" aria-current="page">{% if breadcrumb_label_escaped %}{{ breadcrumb_label | escape }}{% else %}{{ breadcrumb_label }}{% endif %}</span>
+                    <span class="breadcrumb__link" aria-current="page">
+                      {% if breadcrumb_label_escaped %}
+                        {{ breadcrumb_label | escape }}
+                      {% else %}
+                        {{ breadcrumb_label }}{% endif %}
+                    </span>
                   {%- endif -%}
                 </li>
               </ol>
@@ -467,15 +481,22 @@
       {
         "type": "image_picker",
         "id": "mobile_image",
-        "label": "Mobile background image"
+        "label": "Mobile background image",
+        "info": "Used when the collection has no image, or when Use collection image is off."
+      },
+      {
+        "type": "checkbox",
+        "id": "use_collection_image",
+        "label": "Use collection image",
+        "info": "Uses this collection's own image for the banner on desktop and mobile. The images above are the fallback.",
+        "default": true
       },
       {
         "type": "checkbox",
         "id": "show_breadcrumb",
         "label": "Show breadcrumb",
         "default": true
-      },
-      {
+      }, {
         "type": "text",
         "id": "breadcrumb_parent_label",
         "label": "Breadcrumb parent label",
@@ -518,7 +539,7 @@
         "type": "checkbox",
         "id": "use_collection_content",
         "label": "Use collection title and description",
-        "info": "On collection pages, heading and breadcrumb come from the current collection. On search pages, heading and breadcrumb always use the search terms. Hero images still use the section image settings.",
+        "info": "On collection pages, heading and breadcrumb come from the current collection. On search pages, heading and breadcrumb always use the search terms.",
         "default": false
       }, {
         "type": "checkbox",

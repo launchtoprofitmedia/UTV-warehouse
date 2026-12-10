@@ -40,7 +40,7 @@
               {%- assign has_item_1 = true -%}
             {%- endif -%}
 
-            {%- if mf_full_specifications != blank or block.settings.item_2_content != blank -%}
+            {%- if mf_full_specifications != blank -%}
               {%- assign has_item_2 = true -%}
             {%- endif -%}
 
@@ -87,8 +87,6 @@
                         <div class="rte text--pull">
                           {%- if mf_full_specifications != blank -%}
                             {{ mf_full_specifications | metafield_tag }}
-                          {%- elsif block.settings.item_2_content != blank -%}
-                            {{ block.settings.item_2_content }}
                           {%- endif -%}
                         </div>
                       </div>
@@ -189,8 +187,17 @@
               -%}
             {%- endif -%}
 
+            {%- assign faq_requires_metafield = false -%}
+            {%- if faq_title_down contains 'specification' -%}
+              {%- assign faq_requires_metafield = true -%}
+            {%- endif -%}
+
             {%- assign faq_has_answer = false -%}
-            {%- if faq_metafield != blank or block.settings.content != blank or block.settings.image != blank -%}
+            {%- if faq_requires_metafield -%}
+              {%- if faq_metafield != blank -%}
+                {%- assign faq_has_answer = true -%}
+              {%- endif -%}
+            {%- elsif faq_metafield != blank or block.settings.content != blank or block.settings.image != blank -%}
               {%- assign faq_has_answer = true -%}
             {%- endif -%}
 
@@ -228,7 +235,7 @@
                       <div class="faq__answer rte text--pull" itemprop="text">
                         {{ faq_metafield | metafield_tag }}
                       </div>
-                    {%- elsif block.settings.content != blank -%}
+                    {%- elsif faq_requires_metafield == false and block.settings.content != blank -%}
                       <div class="faq__answer rte text--pull" itemprop="text">
                         {{ block.settings.content }}
                       </div>
