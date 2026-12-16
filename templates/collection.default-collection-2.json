@@ -13,7 +13,7 @@
       "type": "custom-hero-collection",
       "name": "Custom hero collection",
       "settings": {
-        "image": "shopify://shop_images/dealsccollection_banner.png",
+        "use_collection_image": true,
         "show_breadcrumb": true,
         "breadcrumb_parent_label": "",
         "breadcrumb_parent_link": "",
